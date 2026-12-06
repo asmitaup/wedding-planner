@@ -1,0 +1,105 @@
+// Data imported from your Google Sheets.
+// Source: "Venue cost comparison" > Guestlist, and "Rituals and Run of the show" > Rituals and Run of Show.
+// The "Vedic Village Costing" tab is left out on purpose.
+window.SHEET_DATA = {
+  // [name, category, number of people]. Family total 65, Papa friend total 46, Friend total 28. Total 139.
+  guests: [
+    ['Asmita', 'Family', 1], ['Ma + Papa', 'Family', 2], ['Mejo mashi', 'Family', 2], ['Sejo mashi', 'Family', 2],
+    ['Choto mashi', 'Family', 2], ['Sumon da', 'Family', 2], ['Munni di', 'Family', 2], ['Rimon', 'Family', 2],
+    ['Papan', 'Family', 2], ['Puja', 'Family', 2], ['Mama', 'Family', 3], ['Boro mashi', 'Family', 3],
+    ['Choto didu', 'Family', 3], ['Choku', 'Family', 2], ['Bua', 'Family', 4], ['Bharu mashi', 'Family', 2],
+    ['Tumpa mama', 'Family', 2], ['Monalisa', 'Family', 3], ['Papa family', 'Family', 2], ['Utpal+Anup', 'Family', 2],
+    ['Papa mamabari', 'Family', 3], ['Babu', 'Family', 4], ['Sobu da', 'Family', 1], ['Sayan da', 'Family', 2],
+    ['Ram da', 'Family', 1], ['Sukhimoy', 'Family', 1], ['Popa', 'Family', 4], ['Bablu', 'Family', 4],
+    ['Sanjay', 'Other', 3], ['Joydeep', 'Other', 3], ['Partha Dey', 'Other', 3], ['Chiru', 'Other', 3],
+    ['Monishi', 'Other', 4], ['Partha Saha', 'Other', 1], ['Goutam', 'Other', 1], ['Hillol', 'Other', 3],
+    ['Pratik', 'Other', 2], ['Pijush', 'Other', 3], ['Tapas', 'Other', 3], ['Debu', 'Other', 3],
+    ['Shibaji', 'Other', 3], ['Deshokolyan', 'Other', 2], ['Tirtho', 'Other', 2], ['Robin', 'Other', 2],
+    ['Rana', 'Other', 2], ['Prodipto', 'Other', 3],
+    ['Susweta parents', 'Friends', 2], ['Muneef', 'Friends', 1], ['Susweta', 'Friends', 1], ['Rishav', 'Friends', 2],
+    ['Rishav parents', 'Friends', 2], ['Hansika', 'Friends', 2], ['Promit', 'Friends', 1], ['Vishnu', 'Friends', 2],
+    ['Vidur', 'Friends', 1], ['Sachin', 'Friends', 1], ['Anshul', 'Friends', 1], ['Rubal', 'Friends', 1],
+    ['Surabhi', 'Friends', 3], ['Chhavi', 'Friends', 2], ['Sriparna', 'Friends', 1], ['Raunak', 'Friends', 2],
+    ['Dhruvi', 'Friends', 2], ['Rishika', 'Friends', 1],
+  ],
+
+  // [event id, start time (24h), item, place, what is needed]
+  schedule: [
+    ['ev1', '13:00', 'Guest Arrivals & Welcome', 'Rajbari Bawali Entrance', 'Transfer vehicles, welcome drinks. Plan airport and station transfers.'],
+    ['ev1', '14:00', 'Aiburobhaat', 'Main Dining Hall', 'Traditional Bengali thali, catering'],
+    ['ev1', '20:00', 'Dinner', 'Courtyard / Dining', 'Dinner buffet setup'],
+    ['ev2', '08:00', 'Breakfast', 'Dining Pavilion', 'Morning breakfast spread'],
+    ['ev2', '09:00', 'Nandimukh / Bridhhi', 'Puja Mandap', 'Puja samagri, naivedya, fruits'],
+    ['ev2', '10:00', 'Dhol-Chuman', 'Main Courtyard', 'Dhol musicians, turmeric, sindoor, betel leaves'],
+    ['ev2', '10:15', 'Tel-Bosano', 'Ritual Courtyard', 'Earthen lamps, mustard oil, turmeric paste'],
+    ['ev2', '10:30', 'Alta-Pora', 'Bridal Veranda', 'Alta (lac dye), cotton swabs'],
+    ['ev2', '10:45', 'Jol-Kupri', 'Rajbari Pond', 'Brass pitchers (ghoti), dhol'],
+    ['ev2', '11:00', 'Gaye Holud & Tatwa', 'Main Courtyard', 'Tatwa trays, sarees, sweets, turmeric'],
+    ['ev2', '12:00', 'Sankha-Pola Pora', 'Bridal Courtyard', 'Sankha-pola bangles, turmeric water'],
+    ['ev2', '12:15', 'Bori Pata', 'Terrace / Courtyard', 'Spiced lentil paste, cloth or plate'],
+    ['ev2', '13:00', 'Snan', 'Bridal Suite', 'Jol-Kupri water, turmeric'],
+    ['ev2', '13:00', 'Lunch', 'Dining Pavilion', 'Traditional Bengali lunch buffet'],
+    ['ev2', '13:30', 'Khoi Bhaja', 'Kitchen Courtyard', 'Paddy, earthen pot, sand'],
+    ['ev2', '14:00', 'Meyer Alta-Pora', 'Bridal Suite', 'Alta, brushes (MUA / family artist)'],
+    ['ev2', '18:00', 'Jamai Baran', 'Main Entrance', 'Baran dala, lamps, paddy, durva grass'],
+    ['ev2', '18:15', 'Chandan Daan', 'Wedding Mandap', 'Sandalwood paste, silver bowls'],
+    ['ev2', '18:20', 'Shubhodrishti & Malabadal', 'Wedding Mandap', 'Wooden piri, paan leaves, floral garlands'],
+    ['ev2', '18:30', 'Atambar-Kuta', 'Mandap Side', 'Paddy, wooden mortar and pestle'],
+    ['ev2', '18:30', 'Biye (Sampradan, Yajna & Saptapadi)', 'Wedding Mandap', 'Mandap setup, havan kund, samagri, priests. About 3 hours.'],
+    ['ev2', '21:00', 'Dinner', 'Grand Lawn / Dining', 'Wedding reception dinner'],
+    ['ev2', '21:30', 'Sindoor-Daan', 'Wedding Mandap', 'Sindoor box, Lajja Bastra saree'],
+    ['ev2', '00:00', 'Basar Jaga (after midnight)', 'Basar Lounge', 'Games, acoustic music, snacks'],
+    ['ev3', '08:30', 'Pre-Bidaai Ashirwad & Chuman', 'Main Courtyard', 'Ashirwad thali, sweets'],
+    ['ev3', '09:00', 'Joint Meal & Groom\'s Gift', 'Main Dining Hall', 'Breakfast or brunch thali, groom\'s gift'],
+    ['ev3', '10:00', 'Bidaai & Kanakanjali', 'Rajbari Entrance', 'Rice, decorated departure car'],
+    ['ev3', '10:30', 'Guest Departures & Transfers', 'Rajbari Reception', 'Transfer vehicles, luggage tags'],
+  ],
+
+  // Bharat's list ("Copy of BHARAT LIST" file). [name, category, number of people, whose guest].
+  // Sheet total says 55 people; the rows add up to 54.
+  bharatGuests: [
+    ['Anubha', 'Other', 1], ['Purvi & Ritish', 'Other', 4], ['Bharat', 'Other', 1], ['Junu', 'Other', 2],
+    ['Manoj, Prayank', 'Other', 2], ['Ruchi & Sanjay', 'Other', 2], ['Karnika & Mayank', 'Other', 2],
+    ['Zaron & Akriti', 'Other', 2], ['Gaurav & Prerna', 'Other', 4], ['Suyasha & Nandini', 'Other', 2],
+    ['Chaitanya', 'Other', 1], ['Puneet & Neha', 'Other', 4], ['Vidhi & Dushyant', 'Other', 3],
+    ['Kishore & Saee', 'Other', 3], ['Shashi & Sunita ji', 'Other', 2], ['Param & Aruna', 'Other', 4],
+    ['Rohan & Udit', 'Other', 2], ['Ghugari husband', 'Other', 2], ['Bhavesh and wife and kids', 'Other', 4],
+    ['Ashish & Sarita & kids', 'Other', 4], ['Amulya & Shravan & Kiaan', 'Other', 3],
+  ],
+
+  // Room plan from the "Room division" tab. Totals only: the tab lists rooms per party.
+  rooms: 'Rooms needed: 50 in total (family 22, friends 10, Papa friends 18). ' +
+    'Guests in the plan: 118, against 139 on the Guestlist. Average 2.4 guests per room.',
+
+  // [task, due date]. Built from the ritual "items" column of the Run of Show.
+  tasks: [
+    ['20 Feb: plan airport and station transfers for guests', '2027-02-20'],
+    ['20 Feb: arrange transfer vehicles and welcome drinks', '2027-02-20'],
+    ['20 Feb: arrange Aiburobhaat thali and catering', '2027-02-20'],
+    ['20 Feb: arrange dinner buffet', '2027-02-20'],
+    ['21 Feb: Nandimukh / Bridhhi: puja samagri, naivedya, fruits. Confirm family priest', '2027-02-21'],
+    ['21 Feb: Dhol-Chuman: book dhol musicians. Get turmeric, sindoor, betel leaves', '2027-02-21'],
+    ['21 Feb: Tel-Bosano: earthen lamps, mustard oil, turmeric paste', '2027-02-21'],
+    ['21 Feb: Alta-Pora: alta (lac dye), cotton swabs', '2027-02-21'],
+    ['21 Feb: Jol-Kupri: brass pitchers (ghoti), dhol', '2027-02-21'],
+    ['21 Feb: Gaye Holud & Tatwa: tatwa trays, sarees, sweets, turmeric', '2027-02-21'],
+    ['21 Feb: Sankha-Pola Pora: sankha-pola bangles, turmeric water', '2027-02-21'],
+    ['21 Feb: Bori Pata: spiced lentil paste, cloth or plate', '2027-02-21'],
+    ['21 Feb: Snan: jol-kupri water, turmeric', '2027-02-21'],
+    ['21 Feb: lunch buffet for all guests', '2027-02-21'],
+    ['21 Feb: Khoi Bhaja: paddy, earthen pot, sand', '2027-02-21'],
+    ['21 Feb: Meyer Alta-Pora: alta, brushes. Book MUA or family artist', '2027-02-21'],
+    ['21 Feb: Jamai Baran: baran dala, lamps, paddy, durva grass', '2027-02-21'],
+    ['21 Feb: Chandan Daan: sandalwood paste, silver bowls', '2027-02-21'],
+    ['21 Feb: Shubhodrishti & Malabadal: wooden piri, paan leaves, floral garlands', '2027-02-21'],
+    ['21 Feb: Atambar-Kuta: paddy, wooden mortar and pestle', '2027-02-21'],
+    ['21 Feb: Biye: mandap setup, havan kund, samagri. Confirm priests', '2027-02-21'],
+    ['21 Feb: reception dinner for wedding guests', '2027-02-21'],
+    ['21 Feb: Sindoor-Daan: sindoor box, Lajja Bastra saree', '2027-02-21'],
+    ['21 Feb: Basar Jaga: games, acoustic music, snacks', '2027-02-21'],
+    ['22 Feb: Pre-Bidaai Ashirwad & Chuman: ashirwad thali, sweets', '2027-02-22'],
+    ['22 Feb: joint meal and groom\'s gift', '2027-02-22'],
+    ['22 Feb: Bidaai & Kanakanjali: rice, decorated departure car', '2027-02-22'],
+    ['22 Feb: guest check-outs and transfers. Arrange vehicles and luggage tags', '2027-02-22'],
+  ],
+};

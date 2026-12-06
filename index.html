@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ecebe5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Wedding Planner</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-mark">W</div>
+  <div class="splash-title">Wedding Planner</div>
+  <div class="splash-sub">Kolkata &middot; 20&ndash;22 Feb 2027</div>
+</div>
+
+<div class="sticky">
+  <header class="topbar">
+    <div>
+      <h1>Wedding Planner</h1>
+      <p class="sub" id="countdown"></p>
+    </div>
+    <div class="top-actions">
+      <button id="themeBtn" class="ghost" type="button">Theme</button>
+      <button id="backupBtn" class="ghost" type="button">Backup</button>
+    </div>
+  </header>
+</div>
+
+<main id="view"></main>
+
+<nav class="bottomnav" id="tabs" aria-label="Sections"></nav>
+
+<dialog id="backupDlg">
+  <h3>Backup</h3>
+  <p class="muted small">Your data is saved only on this phone. Export a backup now and then and keep the file in Google Drive or email it to yourself. Importing replaces everything on this phone.</p>
+  <button id="exportBtn" class="primary" type="button">Export backup</button>
+  <button id="importBtn" type="button">Import backup</button>
+  <button id="closeBackup" type="button">Close</button>
+</dialog>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script src="sheet-data.js?v=4"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

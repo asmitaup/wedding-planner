@@ -1,0 +1,12 @@
+{
+  "name": "Wedding Planner",
+  "short_name": "Wedding",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ecebe5",
+  "theme_color": "#e4322b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
