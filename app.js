@@ -19,7 +19,9 @@
   const MEALS = ['Not decided', 'Veg', 'Non-veg', 'Jain', 'Vegan', 'Eggless'];
   const VEG_TYPES = ['Veg', 'Jain', 'Vegan', 'Eggless'];
   const TRAVEL = ['Not needed', 'Arranging myself', 'Need help'];
-  const SIDES = ['Me', 'Partner', 'Both'];
+  const SIDES = [['Me', "Asmita's"], ['Partner', "Bharat's"], ['Both', 'Both']];
+  const SIDE_NAME = { Me: "Asmita's", Partner: "Bharat's", Both: 'Both' };
+  const sideName = (g) => SIDE_NAME[g.side] || 'Both';
   const GUEST_CATS = ['Family', 'Friends', 'Work', 'Other'];
   const VENDOR_STATUS = ['Shortlisted', 'Booked', 'Advance paid', 'Paid in full'];
   const VENDOR_CATS = ['Venue', 'Caterer', 'Decorator', 'Photographer', 'Videographer', 'Makeup artist', 'Mehendi', 'Band / DJ', 'Priest', 'Dhol / musicians', 'Transport', 'Invitations', 'Other'];
@@ -88,6 +90,7 @@
   let openGuest = null; // id of the guest whose form is open in the Guests tab
   let guestQuery = '';   // search text in the Guests tab
   let guestEvent = 'all'; // event filter in the Guests tab: 'all' or an event id
+  let guestSide = 'all';  // whose guests in the Guests tab: 'all', 'Me', 'Partner' or 'Both'
   const SUM = {}; // per-tab summary builders, filled in below
 
   // ---------- storage ----------
@@ -175,6 +178,21 @@
       d.groups = d.groups.filter((g) => g.id !== 'del');
       d.version = 5;
     }
+    if ((d.version || 1) < 6) {
+      // Imported guests were all set to Pending for every event, which made every event show the
+      // whole list as invited. Only the wedding day (21 Feb) is a Pending invite now; the rest are
+      // Not invited. Guests whose RSVP was changed by hand are left alone.
+      d.guests.forEach((g) => {
+        if (g.rsvp && g.rsvp.ev1 === 'Pending' && g.rsvp.ev3 === 'Pending') {
+          g.rsvp.ev1 = 'Not invited';
+          g.rsvp.ev3 = 'Not invited';
+        }
+      });
+      // The main Guestlist is Asmita's. It was imported as "Both", so tag those names as Asmita's.
+      const mine = new Set(SHEET.guests.map(([name]) => name));
+      d.guests.forEach((g) => { if (mine.has(g.name) && (g.side || 'Both') === 'Both') g.side = 'Me'; });
+      d.version = 6;
+    }
     return d;
   }
 
@@ -209,7 +227,7 @@
     return `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
   }).join('');
   const field = (label, html) => `<label class="fld"><span>${esc(label)}</span>${html}</label>`;
-  const sel = (c, id, f, list, cur) => `<select data-c="${c}" data-id="${id}" data-f="${f}">${opts(list, cur)}</select>`;
+  const sel = (c, id, f, list, cur) => `<div class="selwrap"><select data-c="${c}" data-id="${id}" data-f="${f}">${opts(list, cur)}</select></div>`;
   const inp = (c, id, f, val, o = {}) => {
     const type = o.type || 'text';
     const isNum = type === 'number';
@@ -224,7 +242,7 @@
   // ---------- Guests ----------
   const guestCard = (g) => `
     <article class="card">
-      <div class="head">${inp('guests', g.id, 'name', g.name, { ph: 'Guest name', cls: 'name' })}${delBtn('guests', g.id)}</div>
+      <div class="head">${inp('guests', g.id, 'name', g.name, { ph: 'Guest name', cls: 'name' })}</div>
       <div class="grid2">
         ${field('Whose guest', sel('guests', g.id, 'side', SIDES, g.side))}
         ${field('Category', sel('guests', g.id, 'cat', GUEST_CATS, g.cat))}
@@ -258,7 +276,7 @@
     }).join('');
     const n = people(g);
     return `<span class="gname">${esc(g.name || '(no name yet)')}</span>
-      <span class="gmeta">${esc(g.cat)} · ${n} ${n === 1 ? 'person' : 'people'} · ${esc(g.side)}</span>
+      <span class="gmeta"><span class="side side-${esc(g.side || 'Both')}">${esc(sideName(g))}</span> · ${esc(g.cat)} · ${n} ${n === 1 ? 'person' : 'people'}</span>
       <span class="chips">${chips}</span>`;
   };
 
@@ -274,6 +292,7 @@
     const q = guestQuery;
     const list = [...S.guests]
       .filter((g) => !q || (g.name || '').toLowerCase().includes(q))
+      .filter((g) => guestSide === 'all' || (g.side || 'Both') === guestSide)
       .filter((g) => guestEvent === 'all' || rsvp(g, guestEvent) !== 'Not invited')
       .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     return list.map(guestRow).join('') ||
@@ -281,9 +300,13 @@
   }
 
   function guestsView() {
-    const options = [['all', 'All guests'], ...S.events.map((e) => [e.id, evLabel(e)])];
+    const options = [['all', 'All events'], ...S.events.map((e) => [e.id, evLabel(e)])];
+    const sideOpts = [['all', 'Asmita and Bharat'], ...SIDES];
     return `<section><div id="sum"></div>${addBtn('guests', 'Add guest')}
-      <select id="gEvent" class="search" aria-label="Show guests for">${opts(options, guestEvent)}</select>
+      <div class="grid2">
+        <div class="selwrap search"><select id="gSide" aria-label="Whose guests">${opts(sideOpts, guestSide)}</select></div>
+        <div class="selwrap search"><select id="gEvent" aria-label="Show guests for">${opts(options, guestEvent)}</select></div>
+      </div>
       <input type="search" id="gSearch" class="search" placeholder="Search guests" value="${esc(guestQuery)}">
       <div id="glist">${guestListHTML()}</div></section>`;
   }
@@ -293,23 +316,32 @@
       const coming = S.guests.filter((g) => rsvp(g, e.id) === 'Coming');
       const pending = ppl(S.guests.filter((g) => rsvp(g, e.id) === 'Pending'));
       const cm = ppl(coming);
-      const veg = ppl(coming.filter((g) => VEG_TYPES.includes(g.meal)));
-      const nonveg = ppl(coming.filter((g) => g.meal === 'Non-veg'));
+      const notComing = ppl(S.guests.filter((g) => rsvp(g, e.id) === 'Not coming'));
+      const invited = pending + cm + notComing;
       return `<tr>
         <td>${esc(dayShort(e))}</td>
         <td>${inp('events', e.id, 'expected', e.expected, { type: 'number', ph: '-', cls: 'mini' })}</td>
-        <td>${cm}</td><td>${pending}</td><td>${veg}</td><td>${nonveg}</td><td>${cm - veg - nonveg}</td>
+        <td>${invited}</td><td>${cm}</td><td>${pending}</td><td>${notComing}</td>
       </tr>`;
     }).join('');
     const helpNeeded = S.guests.filter((g) => g.travel === 'Need help').length;
     return `<div class="card">
       <h3>Headcount by event</h3>
-      <p class="muted small">Counts are people. Each guest card can be one person or a party.</p>
+      <p class="muted small">Counts are people, not cards. Invited = Pending + Coming + Not coming. Coming counts only guests whose RSVP for that event is set to Coming.</p>
       <div class="scroll"><table>
-        <tr><th>Event</th><th>Expected</th><th>Coming</th><th>Pending</th><th>Veg</th><th>Non-veg</th><th>Undecided</th></tr>
+        <tr><th>Event</th><th>Expected</th><th>Invited</th><th>Coming</th><th>Pending</th><th>Not coming</th></tr>
         ${rows}
       </table></div>
-      <p class="muted small">Guest cards: ${S.guests.length}. People: ${ppl(S.guests)}. Need travel help: ${helpNeeded}.</p>
+      <h3 style="margin-top:14px">Whose guests</h3>
+      <table>
+        <tr><th>Side</th><th>Cards</th><th>People</th><th>Coming on 21 Feb</th></tr>
+        ${['Me', 'Partner', 'Both'].map((s) => {
+          const list = S.guests.filter((g) => (g.side || 'Both') === s);
+          const wed = ppl(list.filter((g) => rsvp(g, 'ev2') === 'Coming'));
+          return `<tr><td>${esc(SIDE_NAME[s])}</td><td>${list.length}</td><td>${ppl(list)}</td><td>${wed}</td></tr>`;
+        }).join('')}
+      </table>
+      <p class="muted small">Total guest cards: ${S.guests.length}. Total people: ${ppl(S.guests)}. Need travel help: ${helpNeeded}.</p>
     </div>`;
   };
 
@@ -587,7 +619,7 @@
       const c = t.dataset.add;
       const rec = NEW[c]();
       S[c].push(rec);
-      if (c === 'guests') { openGuest = rec.id; guestEvent = 'all'; guestQuery = ''; }
+      if (c === 'guests') { openGuest = rec.id; guestEvent = 'all'; guestSide = 'all'; guestQuery = ''; }
       save(); render();
       if (c === 'guests') {
         const row = document.querySelector(`button[data-open="${rec.id}"]`);
@@ -627,6 +659,12 @@
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.id === 'importFile') { importFile(el); return; }
+    if (el.id === 'gSide') {
+      guestSide = el.value;
+      const list = $('#glist');
+      if (list) list.innerHTML = guestListHTML();
+      return;
+    }
     if (el.id === 'gEvent') {
       guestEvent = el.value;
       const list = $('#glist');

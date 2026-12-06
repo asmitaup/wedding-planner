@@ -1,5 +1,5 @@
 // Offline support: keeps the app working without internet after the first visit.
-const CACHE = 'wedding-planner-v8';
+const CACHE = 'wedding-planner-v9';
 const FILES = ['./', './index.html', './styles.css', './app.js', './sheet-data.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {

@@ -132,28 +132,32 @@ input, select, textarea {
 }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 textarea { resize: vertical; }
-
-/* Dropdowns: same height and arrow on every phone, and labels kept to one line so
-   fields in the same row line up. */
-select {
-  -webkit-appearance: none; appearance: none;
-  height: 44px; font-size: 16px; padding-right: 34px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%239a9893' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-  background-repeat: no-repeat; background-position: right 12px center;
-}
 input { font-size: 16px; }
-.fld > span {
-  display: block; min-height: 16px; line-height: 16px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
 input.name { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; border-color: transparent; background: transparent; padding-left: 0; }
 input.name:focus { background: var(--input); border-color: var(--line); padding-left: 12px; }
 input.mini { width: 110px; min-height: 36px; padding: 6px 10px; }
 input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; accent-color: var(--accent); }
 
+/* Dropdowns: the arrow is drawn with CSS on a wrapper, so it sits in the same place on every phone. */
+.selwrap { position: relative; width: 100%; min-width: 0; }
+.selwrap select {
+  -webkit-appearance: none; appearance: none;
+  height: 44px; font-size: 16px; padding-right: 40px;
+}
+.selwrap::after {
+  content: ""; position: absolute; right: 18px; top: 50%;
+  width: 7px; height: 7px; pointer-events: none;
+  border-right: 1.6px solid var(--muted); border-bottom: 1.6px solid var(--muted);
+  transform: translate(-50%, -75%) rotate(45deg);
+}
+
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .fld { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; margin-bottom: 10px; }
 .grid2 .fld { margin-bottom: 0; }
+.fld > span {
+  display: block; min-height: 16px; line-height: 16px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .label { margin: 8px 0 6px; color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
 
 .del { background: transparent; color: var(--bad); padding: 8px 10px; min-height: 36px; font-size: 13px; font-weight: 500; flex-shrink: 0; }
@@ -199,7 +203,8 @@ dialog button { width: 100%; margin-top: 8px; background: var(--input); color: v
 dialog .primary { background: var(--accent); color: #fff; border: 0; }
 
 /* Guests list */
-input.search, select.search { margin-bottom: 12px; border-radius: 999px; padding-left: 16px; }
+.selwrap.search { margin-bottom: 12px; }
+input.search { margin-bottom: 12px; border-radius: 999px; padding-left: 16px; }
 .gitem { margin-bottom: 10px; }
 button.grow-row {
   width: 100%; text-align: left; display: flex; flex-direction: column; gap: 3px;
@@ -218,6 +223,13 @@ button.grow-row {
 .chip.pending { background: transparent; color: var(--muted); border-color: var(--line); }
 .chip.not-coming { background: transparent; color: var(--bad); border-color: var(--line); }
 .chip.not-invited { background: transparent; color: var(--muted); border-color: var(--line); opacity: 0.6; }
+.side {
+  font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--text); background: var(--input);
+}
+.side-Me { border-color: var(--accent); color: var(--accent); background: var(--accent-2); }
+.side-Partner { border-color: var(--text); color: var(--text); }
+.side-Both { color: var(--muted); }
 .gitem .card { margin: 8px 0 0; }
 .donebtn { width: 100%; background: var(--accent-2); color: var(--accent); font-weight: 600; }
 
