@@ -231,6 +231,29 @@ button.grow-row {
 .side-Partner { border-color: var(--text); color: var(--text); }
 .side-Both { color: var(--muted); }
 .gitem .card { margin: 8px 0 0; }
+
+/* Schedule timeline: a vertical rail with a dot per item. Tap an item to edit it. */
+.timeline { position: relative; padding-left: 22px; margin-bottom: 8px; }
+.timeline::before {
+  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
+  background: var(--line);
+}
+.tl-item { position: relative; margin-bottom: 10px; }
+.tl-dot {
+  position: absolute; left: -21px; top: 20px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.tl-item.open .tl-dot { background: var(--accent); }
+.tl-row {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 84px 1fr; gap: 2px 10px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px; min-height: 0; font-weight: 400;
+}
+.tl-item.open .tl-row { border-color: var(--text); }
+.tl-time { font-family: var(--mono); font-size: 12px; color: var(--accent); grid-row: span 2; align-self: start; padding-top: 2px; }
+.tl-title { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.tl-place { font-size: 13px; color: var(--muted); }
+.tl-item .card { margin: 8px 0 0; }
 .donebtn { width: 100%; background: var(--accent-2); color: var(--accent); font-weight: 600; }
 
 @media (max-width: 380px) {

@@ -88,6 +88,7 @@
   let S;
   let tab = 'overview';
   let openGuest = null; // id of the guest whose form is open in the Guests tab
+  let openItem = null;  // id of the timeline item whose form is open in the Schedule tab
   let guestQuery = '';   // search text in the Guests tab
   let guestEvent = 'all'; // event filter in the Guests tab: 'all' or an event id
   let guestSide = 'all';  // whose guests in the Guests tab: 'all', 'Me', 'Partner' or 'Both'
@@ -206,6 +207,11 @@
   const people = (g) => (g.people == null ? 1 : num(g.people));
   const ppl = (list) => list.reduce((t, g) => t + people(g), 0);
   const inr = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+  // "14:30" -> "2:30 PM"
+  const fmtTime = (t) => {
+    const [h, m] = t.split(':').map(Number);
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+  };
   const dayStr = (iso) => iso ? new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   const dayShort = (e) => dayStr(e.date).replace(/ \d{4}$/, '');
   const today0 = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
@@ -499,21 +505,34 @@
     </article>`;
   }
 
+  // One item on the timeline: a dot on the rail, the time, and the item. Tap it to edit.
+  function timelineItem(s) {
+    const open = openItem === s.id;
+    return `<div class="tl-item ${open ? 'open' : ''}">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <button type="button" class="tl-row" data-sopen="${s.id}" aria-expanded="${open}">
+        <span class="tl-time">${s.time ? esc(fmtTime(s.time)) : 'Time tbc'}</span>
+        <span class="tl-title">${esc(s.item || '(untitled)')}</span>
+        ${s.place ? `<span class="tl-place">${esc(s.place)}</span>` : ''}
+      </button>
+      ${open ? scheduleCard(s) : ''}
+    </div>`;
+  }
+
   function scheduleView() {
     const evIdx = (id) => S.events.findIndex((e) => e.id === id);
     const list = [...S.schedule].sort((a, b) => (evIdx(a.ev) - evIdx(b.ev)) || (a.time || '99:99').localeCompare(b.time || '99:99'));
-    let last = null;
-    const cards = list.map((s) => {
-      const e = S.events.find((x) => x.id === s.ev);
-      const head = e && e.id !== last ? `<h3 class="day">${esc(dayStr(e.date))} · ${esc(e.short)}</h3>` : '';
-      last = e ? e.id : last;
-      return head + scheduleCard(s);
+    const days = S.events.map((e) => {
+      const items = list.filter((s) => s.ev === e.id);
+      if (!items.length) return '';
+      return `<h3 class="day">${esc(dayStr(e.date))} · ${esc(e.short)}</h3>
+        <div class="timeline">${items.map(timelineItem).join('')}</div>`;
     }).join('');
     return `<section>${addBtn('schedule', 'Add timeline item')}
       <button class="donebtn" id="shareBtn" type="button">Share guest info (WhatsApp, text)</button>
       <p class="muted small">Shares the times and places only. Notes stay private.</p>
-      <p class="muted small">Fill in times as you confirm them with vendors and family.</p>
-      ${cards || empty('No timeline yet. Tap "Add timeline item".')}</section>`;
+      <p class="muted small">Tap an item to edit it. Fill in times as you confirm them with vendors and family.</p>
+      ${days || empty('No timeline yet. Tap "Add timeline item".')}</section>`;
   }
 
   // ---------- Notes (inspiration, travel, website, registry) ----------
@@ -615,11 +634,21 @@
       }
       return;
     }
+    if (t.dataset.sopen) {
+      openItem = openItem === t.dataset.sopen ? null : t.dataset.sopen;
+      render();
+      if (openItem) {
+        const row = document.querySelector(`button[data-sopen="${openItem}"]`);
+        if (row) row.scrollIntoView({ block: 'center' });
+      }
+      return;
+    }
     if (t.dataset.add) {
       const c = t.dataset.add;
       const rec = NEW[c]();
       S[c].push(rec);
       if (c === 'guests') { openGuest = rec.id; guestEvent = 'all'; guestSide = 'all'; guestQuery = ''; }
+      if (c === 'schedule') openItem = rec.id;
       save(); render();
       if (c === 'guests') {
         const row = document.querySelector(`button[data-open="${rec.id}"]`);
@@ -700,11 +729,6 @@
   // ---------- share guest info ----------
   // Builds a plain-text schedule (times and places only) and opens the share sheet,
   // so it can go to WhatsApp or any other app. Notes and costs are not included.
-  const fmtTime = (t) => {
-    const [h, m] = t.split(':').map(Number);
-    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
-  };
-
   async function shareInfo() {
     const lines = ['Wedding schedule'];
     S.events.forEach((e) => {
